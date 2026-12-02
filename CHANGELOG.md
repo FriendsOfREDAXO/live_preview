@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] – 2026-12-02
+
+### Added
+
+- **Umschalter Arbeitsversion / Live** in der Werkzeugleiste der Vorschau (nur mit aktivem Plugin `structure/version`). Seitenleiste, großes Vorschaufenster und „Im Frontend öffnen“ folgen der Wahl; beim Wechsel des Artikels zeigt die Vorschau wieder den Bearbeitungsstand.
+
 ## [1.0.8] – 2026-08-03
 
 ### Security

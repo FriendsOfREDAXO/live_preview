@@ -75,6 +75,14 @@
     padding: 6px 0 8px;
 }
 
+/* ---- Umschalter Arbeitsversion / Live ---- */
+.rex-lp-toolbar { flex-wrap: wrap; gap: 6px; }
+.rex-lp-versions .btn.active { background: #324050; border-color: #324050; color: #fff; box-shadow: none; }
+@media (max-width: 640px) {
+    .rex-lp-versions { order: 0; width: 100%; display: flex; }
+    .rex-lp-versions .btn { flex: 1 1 auto; }
+}
+
 /* ---- iframe-Wrapper ---- */
 .rex-lp-iframe-wrap {
     position: relative;

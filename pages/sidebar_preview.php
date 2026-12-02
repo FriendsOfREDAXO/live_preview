@@ -6,9 +6,11 @@
  * @var string $livePreviewUrl
  * @var int    $livePreviewArticleId
  * @var int    $livePreviewClang
+ * @var int    $livePreviewVersion      Angezeigte Version (0 = Live, 1 = Arbeitsversion)
+ * @var bool   $livePreviewHasVersions  structure/version verfügbar: Umschalter Arbeitsversion/Live
  */
 ?>
-<div id="rex-lp-panel" data-url="<?= rex_escape($livePreviewUrl) ?>">
+<div id="rex-lp-panel" data-url="<?= rex_escape($livePreviewUrl) ?>" data-version="<?= (int) $livePreviewVersion ?>" data-article-id="<?= (int) $livePreviewArticleId ?>">
 
     <div class="rex-lp-toolbar">
 
@@ -24,6 +26,13 @@
             </button>
         </div>
 
+        <?php if ($livePreviewHasVersions): ?>
+        <div class="rex-lp-versions btn-group btn-group-xs" role="group" aria-label="<?= rex_escape(rex_i18n::msg('live_preview_version')) ?>">
+            <button type="button" class="btn btn-default rex-lp-version-btn<?= $livePreviewVersion > 0 ? ' active' : '' ?>" data-version="1" aria-pressed="<?= $livePreviewVersion > 0 ? 'true' : 'false' ?>" title="<?= rex_escape(rex_i18n::msg('live_preview_version_work_title')) ?>"><?= rex_i18n::msg('live_preview_version_work') ?></button>
+            <button type="button" class="btn btn-default rex-lp-version-btn<?= $livePreviewVersion > 0 ? '' : ' active' ?>" data-version="0" aria-pressed="<?= $livePreviewVersion > 0 ? 'false' : 'true' ?>" title="<?= rex_escape(rex_i18n::msg('live_preview_version_live_title')) ?>"><?= rex_i18n::msg('live_preview_version_live') ?></button>
+        </div>
+        <?php endif; ?>
+
         <div class="rex-lp-actions btn-group btn-group-xs" role="group">
             <button type="button" class="btn btn-default" id="rex-lp-modal-open" title="<?= rex_i18n::msg('live_preview_modal') ?>">
                 <i class="rex-icon fa-arrows-alt"></i>
@@ -34,7 +43,7 @@
             <button type="button" class="btn btn-default" id="rex-lp-refresh" title="<?= rex_i18n::msg('live_preview_refresh') ?>">
                 <i class="rex-icon fa-refresh"></i>
             </button>
-            <a href="<?= rex_escape($livePreviewUrl) ?>" target="_blank" class="btn btn-default" title="<?= rex_i18n::msg('live_preview_open_frontend') ?>">
+            <a href="<?= rex_escape($livePreviewUrl) ?>" target="_blank" class="btn btn-default" id="rex-lp-open-frontend" title="<?= rex_i18n::msg('live_preview_open_frontend') ?>">
                 <i class="rex-icon fa-external-link"></i>
             </a>
         </div>
