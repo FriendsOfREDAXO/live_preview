@@ -48,6 +48,8 @@ Schnellauswahl gängiger Viewport-Breiten per Dropdown:
 ### Version-Awareness
 - Die Vorschau erkennt automatisch, ob ein Artikel im Live- oder Work-Modus (structure/version-Plugin) betrachtet wird, und zeigt die jeweils korrekte Frontend-Version
 
+**Umschalter Arbeitsversion / Live** (ab 1.1.0): Ist das Plugin `structure/version` aktiv, zeigt die Werkzeugleiste zwei Knöpfe. So lässt sich der Bearbeitungsstand direkt mit dem veröffentlichten Stand vergleichen. Die Wahl gilt für die Seitenleiste, das große Vorschaufenster und „Im Frontend öffnen“ und bleibt bis zum Wechsel des Artikels erhalten. Ohne das Plugin erscheint der Umschalter nicht.
+
 ### Backend-Integration
 - Vorschau-Panel erscheint direkt in der REDAXO-Struktur als aufklappbare Sidebar-Sektion (Extension Point `STRUCTURE_CONTENT_SIDEBAR`) – kein separater Aufruf nötig
 - AJAX-API-Endpunkt liefert stets die aktuelle Frontend-URL inkl. korrekter `rex_version`

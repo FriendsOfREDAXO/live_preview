@@ -83,7 +83,9 @@ rex_extension::register('STRUCTURE_CONTENT_SIDEBAR', static function (rex_extens
     $toggleChecked      = $livePreviewEnabled ? ' checked="checked"' : '';
 
     // Panel-Inhalt immer rendern (iframe ist immer im DOM, src nur wenn aktiviert)
-    $panel = (static function () use ($url, $articleId, $clang, $livePreviewEnabled): string {
+    $livePreviewVersion     = $version;
+    $livePreviewHasVersions = $versionPlugin->isAvailable() && class_exists('rex_article_revision');
+    $panel = (static function () use ($url, $articleId, $clang, $livePreviewEnabled, $livePreviewVersion, $livePreviewHasVersions): string {
         $livePreviewUrl       = $url;
         $livePreviewArticleId = $articleId;
         $livePreviewClang     = $clang;

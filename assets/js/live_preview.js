@@ -75,6 +75,60 @@
     function getPanel()   { return document.getElementById('rex-lp-panel'); }
     function getIframe()  { return document.getElementById('rex-lp-iframe'); }
 
+    // -------------------------------------------------------------------------
+    // Version (Arbeitsversion / Live) – Umschalter in der Werkzeugleiste
+    // -------------------------------------------------------------------------
+
+    // null: Version, die der Server liefert (Bearbeitungsstand); 0/1: vom Benutzer gewählt
+    var chosenVersion = null;
+    var chosenForArticle = null;
+
+    function versioned(url) {
+        if (chosenVersion === null || !url) { return url; }
+        try {
+            var u = new URL(url, window.location.href);
+            if (chosenVersion > 0) {
+                u.searchParams.set('rex_version', String(chosenVersion));
+            } else {
+                u.searchParams.delete('rex_version');
+            }
+            return /^https?:\/\//i.test(url) ? u.href : u.pathname + u.search + u.hash;
+        } catch (e) {
+            return url;
+        }
+    }
+
+    function markVersion(version) {
+        document.querySelectorAll('.rex-lp-version-btn').forEach(function (btn) {
+            var active = String(version) === btn.dataset.version;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+    }
+
+    function updateFrontendLink() {
+        var link = document.getElementById('rex-lp-open-frontend');
+        var iframe = getIframe();
+        if (link && iframe && iframe.dataset.src) {
+            link.href = versioned(iframe.dataset.src);
+        }
+    }
+
+    function setVersion(version) {
+        var panel = getPanel();
+        chosenVersion = version;
+        chosenForArticle = panel ? panel.dataset.articleId : null;
+        markVersion(version);
+        updateFrontendLink();
+        refreshIframe();
+        var modal = document.getElementById('rex-lp-modal');
+        var mIframe = document.getElementById('rex-lp-modal-iframe');
+        var iframe = getIframe();
+        if (modal && modal.classList.contains('rex-lp-modal-open') && mIframe && iframe) {
+            mIframe.src = stripHash(versioned(iframe.dataset.src || ''));
+        }
+    }
+
     /**
      * Entfernt den Hash (#anchor) aus einer URL, bevor sie als iframe.src gesetzt wird.
      * Verhindert einen Browser-Quirk: Wenn ein Element mit der Hash-ID im Parent-Document
@@ -508,7 +562,7 @@
             return;
         }
 
-        iframe.src = stripHash(baseUrl);
+        iframe.src = stripHash(versioned(baseUrl));
     }
 
     function scheduleRefresh(delay) {
@@ -715,7 +769,8 @@
         var mIframe = document.getElementById('rex-lp-modal-iframe');
         if (!modal || !mIframe || !panel) { return; }
 
-        var src = panel.dataset.url || '';
+        var iframe = getIframe();
+        var src = versioned((iframe && iframe.dataset.src) || panel.dataset.url || '');
 
         // Erst Modal einblenden, damit offsetWidth/Height korrekt sind
         modal.classList.add('rex-lp-modal-open');
@@ -930,6 +985,13 @@
             var modalRotateBtn  = e.target.closest('#rex-lp-modal-rotate');
             var presetToggleBtn = e.target.closest('#rex-lp-preset-toggle');
             var presetBtn       = e.target.closest('.rex-lp-preset-btn');
+            var versionBtn      = e.target.closest('.rex-lp-version-btn');
+
+            if (versionBtn) {
+                e.preventDefault();
+                setVersion(parseInt(versionBtn.dataset.version, 10) || 0);
+                return;
+            }
 
             if (refreshBtn) {
                 e.preventDefault();
@@ -1002,14 +1064,21 @@
             $.getJSON(apiUrl, { article_id: articleId, clang: clang })
                 .done(function (data) {
                     if (data && data.url) {
+                        // anderer Artikel: wieder den Bearbeitungsstand zeigen
+                        if (chosenForArticle !== String(articleId)) {
+                            chosenVersion = null;
+                            panel.dataset.articleId = String(articleId);
+                            markVersion(data.version || 0);
+                        }
                         iframe.dataset.src = data.url;
-                        iframe.src = stripHash(data.url);
+                        iframe.src = stripHash(versioned(data.url));
+                        updateFrontendLink();
 
                         // Modal-iframe ebenfalls aktualisieren wenn offen
                         var modal   = document.getElementById('rex-lp-modal');
                         var mIframe = document.getElementById('rex-lp-modal-iframe');
                         if (modal && modal.classList.contains('rex-lp-modal-open') && mIframe) {
-                            mIframe.src = stripHash(data.url);
+                            mIframe.src = stripHash(versioned(data.url));
                         }
                     }
                 });
@@ -1057,7 +1126,7 @@
             if (iframe) {
                 if (enabled) {
                     // Kein Reload nötig: data-src ist immer aktuell
-                    iframe.src = stripHash(iframe.dataset.src || '');
+                    iframe.src = stripHash(versioned(iframe.dataset.src || ''));
                 } else {
                     iframe.src = 'about:blank';
                 }
