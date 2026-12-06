@@ -1,0 +1,12 @@
+{
+    "name": "friendsofredaxo/live_preview",
+    "description": "REDAXO AddOn: Live-Vorschau des Artikels im Backend",
+    "type": "redaxo-addon",
+    "license": "MIT",
+    "require-dev": {
+        "redaxo/php-cs-fixer-config": "^2.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

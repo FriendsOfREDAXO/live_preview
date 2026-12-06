@@ -1,6 +1,6 @@
 <?php
 /**
- * Live-Vorschau – Panel-Inhalt
+ * Live-Vorschau – Panel-Inhalt.
  *
  * Verfügbare Variablen:
  * @var string $livePreviewUrl
@@ -31,7 +31,7 @@
             <button type="button" class="btn btn-default rex-lp-version-btn<?= $livePreviewVersion > 0 ? ' active' : '' ?>" data-version="1" aria-pressed="<?= $livePreviewVersion > 0 ? 'true' : 'false' ?>" title="<?= rex_escape(rex_i18n::msg('live_preview_version_work_title')) ?>"><?= rex_i18n::msg('live_preview_version_work') ?></button>
             <button type="button" class="btn btn-default rex-lp-version-btn<?= $livePreviewVersion > 0 ? '' : ' active' ?>" data-version="0" aria-pressed="<?= $livePreviewVersion > 0 ? 'false' : 'true' ?>" title="<?= rex_escape(rex_i18n::msg('live_preview_version_live_title')) ?>"><?= rex_i18n::msg('live_preview_version_live') ?></button>
         </div>
-        <?php endif; ?>
+        <?php endif ?>
 
         <div class="rex-lp-actions btn-group btn-group-xs" role="group">
             <button type="button" class="btn btn-default" id="rex-lp-modal-open" title="<?= rex_i18n::msg('live_preview_modal') ?>">
@@ -51,11 +51,11 @@
     </div>
 
     <div class="rex-lp-iframe-wrap">
-        <?php // allow-same-origin: ohne lädt die Seite unter Origin „null“ – ES-Module, fetch() und Webfonts der eigenen Website scheitern dann an CORS. Kein allow-top-navigation: die Vorschau kann das Backend nicht wegnavigieren. ?>
+        <?php // allow-same-origin: ohne lädt die Seite unter Origin „null“ – ES-Module, fetch() und Webfonts der eigenen Website scheitern dann an CORS. Kein allow-top-navigation: die Vorschau kann das Backend nicht wegnavigieren.?>
         <iframe
             id="rex-lp-iframe"
             data-src="<?= rex_escape($livePreviewUrl) ?>"
-            <?php if ($livePreviewEnabled): ?>src="<?= rex_escape($livePreviewUrl) ?>"<?php endif; ?>
+            <?php if ($livePreviewEnabled): ?>src="<?= rex_escape($livePreviewUrl) ?>"<?php endif ?>
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
         ></iframe>
     </div>

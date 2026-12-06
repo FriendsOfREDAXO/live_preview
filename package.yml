@@ -16,3 +16,8 @@ installer_ignore:
     - .gitignore
     - CHANGELOG.md
     - LICENSE
+    - composer.json
+    - composer.lock
+    - vendor
+    - .php-cs-fixer.dist.php
+    - .php-cs-fixer.cache
