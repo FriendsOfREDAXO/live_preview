@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] – 2026-12-06
+
+### Fixed
+
+- **Vorschau zeigt Karten, Diagramme und Webfonts der Website**: Die iframes (Seitenleiste und großes Vorschaufenster) haben jetzt `allow-same-origin` in der Sandbox. Ohne lief die Seite unter dem Origin `null`; dadurch scheiterten ES-Module (`<script type="module">`, `import()`), `fetch()`-Anfragen an die eigene Website und Webfonts an CORS – Karten und Diagramme blieben leer, Schriften fielen auf Systemschriften zurück. `allow-top-navigation` bleibt weiterhin aus: die Vorschau kann das Backend nicht wegnavigieren.
+
 ## [1.1.0] – 2026-12-02
 
 ### Added

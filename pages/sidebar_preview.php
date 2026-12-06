@@ -51,11 +51,12 @@
     </div>
 
     <div class="rex-lp-iframe-wrap">
+        <?php // allow-same-origin: ohne lädt die Seite unter Origin „null“ – ES-Module, fetch() und Webfonts der eigenen Website scheitern dann an CORS. Kein allow-top-navigation: die Vorschau kann das Backend nicht wegnavigieren. ?>
         <iframe
             id="rex-lp-iframe"
             data-src="<?= rex_escape($livePreviewUrl) ?>"
             <?php if ($livePreviewEnabled): ?>src="<?= rex_escape($livePreviewUrl) ?>"<?php endif; ?>
-            sandbox="allow-scripts allow-forms allow-popups"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
         ></iframe>
     </div>
 
@@ -130,7 +131,7 @@
             <div id="rex-lp-modal-frame-wrap">
                 <iframe
                     id="rex-lp-modal-iframe"
-                    sandbox="allow-scripts allow-forms allow-popups"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                 ></iframe>
                 <div class="rex-lp-rh rex-lp-rh-e"  data-dir="e"></div>
                 <div class="rex-lp-rh rex-lp-rh-s"  data-dir="s"></div>
