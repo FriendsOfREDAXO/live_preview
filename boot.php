@@ -1,5 +1,8 @@
 <?php
 
+use FriendsOfREDAXO\LivePreview\LivePreviewToggleApi;
+use FriendsOfREDAXO\LivePreview\LivePreviewUrlApi;
+
 /** @var rex_addon $this */
 
 if (!rex::isBackend() || !rex::getUser()) {
@@ -16,19 +19,19 @@ rex_view::addCssFile($this->getAssetsUrl('css/live_preview.css'));
 rex_view::addJsFile($this->getAssetsUrl('js/live_preview.js'));
 
 // Namespaced API-Klassen registrieren (seit REDAXO 5.17 unterstützt)
-rex_api_function::register('live_preview_url', \FriendsOfREDAXO\LivePreview\LivePreviewUrlApi::class);
-rex_api_function::register('live_preview_toggle', \FriendsOfREDAXO\LivePreview\LivePreviewToggleApi::class);
+rex_api_function::register('live_preview_url', LivePreviewUrlApi::class);
+rex_api_function::register('live_preview_toggle', LivePreviewToggleApi::class);
 
 // API-URL für JS bereitstellen
 rex_view::setJsProperty('livePreviewApiUrl', rex_url::backendController(['rex-api-call' => 'live_preview_url']));
 
 // Sidebar-Panel im Struktur-Content-Bereich
 rex_extension::register('STRUCTURE_CONTENT_SIDEBAR', static function (rex_extension_point $ep) {
-    $params     = $ep->getParams();
-    $subject    = $ep->getSubject();
-    $articleId  = (int) ($params['article_id'] ?? 0);
-    $clang      = (int) ($params['clang'] ?? rex_clang::getCurrentId());
-    $user       = rex_backend_login::createUser();
+    $params = $ep->getParams();
+    $subject = $ep->getSubject();
+    $articleId = (int) ($params['article_id'] ?? 0);
+    $clang = (int) ($params['clang'] ?? rex_clang::getCurrentId());
+    $user = rex_backend_login::createUser();
 
     if ($articleId <= 0 || !$user instanceof rex_user) {
         return $subject;
@@ -74,21 +77,21 @@ rex_extension::register('STRUCTURE_CONTENT_SIDEBAR', static function (rex_extens
 
     // Panel-Inhalt aus Include holen (gibt HTML-String zurück)
     // User-Präferenz für das Panel lesen (Default: aktiviert)
-    $userId             = $user->getId();
+    $userId = $user->getId();
     $livePreviewEnabled = (bool) rex_addon::get('live_preview')->getConfig('live_preview_enabled_' . $userId, true);
-    $toggleUrl          = rex_url::backendController([
+    $toggleUrl = rex_url::backendController([
         'rex-api-call' => 'live_preview_toggle',
         '_csrf_token' => rex_csrf_token::factory('live_preview_toggle')->getValue(),
     ]);
-    $toggleChecked      = $livePreviewEnabled ? ' checked="checked"' : '';
+    $toggleChecked = $livePreviewEnabled ? ' checked="checked"' : '';
 
     // Panel-Inhalt immer rendern (iframe ist immer im DOM, src nur wenn aktiviert)
-    $livePreviewVersion     = $version;
+    $livePreviewVersion = $version;
     $livePreviewHasVersions = $versionPlugin->isAvailable() && class_exists('rex_article_revision');
     $panel = (static function () use ($url, $articleId, $clang, $livePreviewEnabled, $livePreviewVersion, $livePreviewHasVersions): string {
-        $livePreviewUrl       = $url;
+        $livePreviewUrl = $url;
         $livePreviewArticleId = $articleId;
-        $livePreviewClang     = $clang;
+        $livePreviewClang = $clang;
         ob_start();
         include rex_path::addon('live_preview', 'pages/sidebar_preview.php');
         return (string) ob_get_clean();
